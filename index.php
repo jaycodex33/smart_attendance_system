@@ -115,12 +115,6 @@ if ($view === 'login') {
 
             <?php if ($view === 'dashboard'): ?>
                 <!-- Dashboard: System Administrator -->
-                <div class="user-profile-dropdown" onclick="location.href='index.php?view=dashboard'">
-                    <img src="public/uploads/profiles/default.png" alt="Admin Photo">
-                    <span class="d-none d-md-inline" style="font-size: 14px; font-weight: 500; color: var(--text-primary);">
-                        <?= escape($_SESSION['admin_name'] ?? 'System Administrator') ?>
-                    </span>
-                </div>
             <?php elseif ($view === 'students'): ?>
                 <!-- Student Details: Add Student button -->
                 <button class="btn btn-glass btn-glass-primary" id="addStudentHeaderBtn" title="Add New Student">

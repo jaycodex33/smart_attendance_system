@@ -6,10 +6,6 @@ $currentView = $_GET['view'] ?? 'dashboard';
 $currentAction = $_GET['action'] ?? '';
 ?>
 <aside class="sidebar" id="sidebar">
-    <div class="sidebar-brand">
-        <i class="fas fa-fingerprint"></i>
-        <h5>Smart Attendance</h5>
-    </div>
     
     <ul class="sidebar-nav">
         <!-- Dashboard Link -->
