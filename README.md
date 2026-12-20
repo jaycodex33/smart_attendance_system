@@ -1,77 +1,205 @@
 # Smart Attendance System Using Face Recognition
-### *An M.Sc IT Final Year Project Submission*
+
+A full-stack web application for automated student attendance tracking using browser-based facial recognition (**face-api.js** / TensorFlow.js), **PHP (PDO)**, and **PostgreSQL**.
+
+![login page](public/uploads/loginpage.png)
+
+![dashboard](public/uploads/dashboard.png)
+
+
+## 1. Required Software & Prerequisites
+
+Install the following software before running the project:
+
+1. **PHP 8.0 or higher** (tested with PHP 8.0 / 8.3)
+   - Required PHP extensions: `pdo_pgsql`, `pgsql`, `json`, `mbstring`, `openssl`
+   - Can be installed standalone or via **WAMP Server** (Windows) / **XAMPP**
+2. **PostgreSQL** (version 14 or higher) + **psql** CLI / **pgAdmin 4**
+3. **Web Server** (any one):
+   - **PHP Built-in Server** (quick local run via CLI)
+   - **Apache** (via WAMP Server or Docker)
+4. **Modern Web Browser** (Google Chrome, Microsoft Edge, or Firefox with **WebGL** and **Webcam** access enabled for live face scanning)
+5. **Optional**:
+   - **Docker** (to build and run using the included `Dockerfile`)
+   - **Git** (for cloning the repository)
+
+> **Note:** Client-side face detection models are already included in `public/models/`. Internet access is only needed for CDN UI libraries (Bootstrap 5, FontAwesome, Chart.js, SheetJS, ExcelJS, jsPDF) or if you re-run `downloader.php`.
 
 ---
 
-## 1. Abstract
+## 2. Database Setup & Connection (PostgreSQL)
 
-Traditional methods of tracking student attendance (such as manual rosters, signing sheets, or RFID cards) are prone to inaccuracies, time-consuming, and highly susceptible to proxy attendance ("buddy signing"). This project introduces the **Smart Attendance System Using Face Recognition**, a robust full-stack web application designed to automate, secure, and streamline the classroom check-in process.
+The application connects to **PostgreSQL** using `PDO` in `config/database.php`.
 
-Utilizing **PHP (PDO)** for the backend service, **MySQL** for data persistence, and **face-api.js** (built on TensorFlow.js) for browser-based deep learning, the system performs real-time face detection, facial landmark extraction, and face matching directly on the client's device. 
+### Step 1: Create the Database
+Open a terminal (or **pgAdmin** / **SQL Shell (`psql`)**) and create the `smart_attendance` database:
 
-By offloading neural network computing to the client's browser (using WebGL acceleration), the application eliminates the need for expensive GPU-enabled servers, making it highly scalable and cost-efficient. The backend handles secure administrative operations, student CRUD directory management, parameterized logging, manual attendance adjustments, and comprehensive reporting. The final solution is a commercial-grade, responsive, and secure administrative system featuring premium dark/light interfaces, graphical insights (Chart.js), and spreadsheet/document exports (PDF, Excel).
+```bash
+psql -U postgres -c "CREATE DATABASE smart_attendance;"
+```
+
+### Step 2: Import the Schema & Sample Data
+Run `database_pgsql.sql` to create all tables, enums, triggers, indexes, default admin user, and sample data:
+
+```bash
+psql -U postgres -d smart_attendance -f database_pgsql.sql
+```
+
+*(Note: `database.sql` is also included in the repository as a MySQL schema reference, while `config/database.php` is configured for PostgreSQL `pgsql`.)*
+
+### Step 3: Configure Database Connection (`config/database.php`)
+`config/database.php` reads connection settings from environment variables or falls back to local defaults:
+
+| Variable | Default Value | Description |
+| :--- | :--- | :--- |
+| `DB_HOST` | `localhost` | PostgreSQL server host |
+| `DB_PORT` | `5432` | PostgreSQL port |
+| `DB_NAME` | `smart_attendance` | Database name |
+| `DB_USER` | `postgres` | PostgreSQL username |
+| `DB_PASS` | `jay` | PostgreSQL password |
+| `DB_SSLMODE` | `prefer` | SSL mode (`prefer`, `require`, `disable`) |
+
+Update the default values in `config/database.php` if your local PostgreSQL password or username is different, **or** set environment variables before starting the server:
+
+**Windows PowerShell:**
+```powershell
+$env:DB_HOST="localhost"
+$env:DB_PORT="5432"
+$env:DB_NAME="smart_attendance"
+$env:DB_USER="postgres"
+$env:DB_PASS="your_postgres_password"
+```
+
+**Linux / macOS (bash):**
+```bash
+export DB_HOST=localhost
+export DB_PORT=5432
+export DB_NAME=smart_attendance
+export DB_USER=postgres
+export DB_PASS=your_postgres_password
+```
+
+### Step 4: Verify Database & Admin Account (Optional)
+Run `check_admin.php` from the project root to verify the database connection and ensure the default `admin` password hash works:
+
+```bash
+php check_admin.php
+```
 
 ---
 
-## 2. System Architecture
+## 3. Commands to Run the Project
 
-The project employs an organized, modular MVC-style folder structure that separates logical controls, database queries, and client interface views.
+### Option A: Run Using PHP Built-in Server (Fastest Local Run)
+From the project root folder (`e:\Wamp\www\SMART ATTENDANCE SYSTEM`):
 
-### System Directory Layout
-* `config/` - Database connection and global security helper functions.
-* `models/` - Data access layer representations (`Admin`, `Student`, `Department`, `FaceData`, `Attendance`).
-* `controllers/` - Coordinates client-backend requests.
-* `api/` - AJAX JSON endpoints (handles asynchronous checks, scan submissions, and metric calculations).
-* `public/` - Client assets including styles (`style.css`), UI toggles (`main.js`), camera scanner routines (`face-recognition.js`, `face-registration.js`), and local weights (`public/models/`).
-* `views/` - Formatted templates and pages.
-* `index.php` - Secure router and layout manager.
+```bash
+php -S localhost:8000
+```
+
+If `php` is not in your system `PATH` on Windows WAMP, run using your WAMP PHP binary directly:
+
+```powershell
+& "E:\Wamp\bin\php\php8.0.30\php.exe" -S localhost:8000
+```
+
+Then open in your browser:
+- `http://localhost:8000/index.php`
+
+### Option B: Run Using WAMP / Apache
+1. Start **WAMP Server** (ensure Apache and PostgreSQL services are running).
+2. Place the project folder inside `E:\Wamp\www\SMART ATTENDANCE SYSTEM`.
+3. Open in your browser:
+   - `http://localhost/SMART%20ATTENDANCE%20SYSTEM/index.php`
+
+### Option C: Run Using Docker
+Build and run the container using the included `Dockerfile`:
+
+```bash
+docker build -t smart-attendance-system .
+docker run -d -p 10000:10000 \
+  -e PORT=10000 \
+  -e DB_HOST=host.docker.internal \
+  -e DB_PORT=5432 \
+  -e DB_NAME=smart_attendance \
+  -e DB_USER=postgres \
+  -e DB_PASS=your_postgres_password \
+  -e DB_SSLMODE=disable \
+  --name smart-attendance \
+  smart-attendance-system
+```
+
+Then open `http://localhost:10000/index.php`.
+
+### Default Admin Login Credentials
+- **Username:** `admin`
+- **Password:** `admin123`
+
+### Optional Utility Commands
+- **Seed 7-day sample attendance & 12 test students:**
+  ```bash
+  php seed.php
+  ```
+- **Re-download `face-api.js` model weights into `public/models/` (if missing):**
+  ```bash
+  php downloader.php
+  ```
 
 ---
 
-## 3. System Flowchart
+## 4. Abstract & System Architecture
 
-The diagram below represents the complete workflow of the Smart Attendance System, showing interactions between the Administrator, the Web Browser, the Face-API neural network, and the Database.
+The **Smart Attendance System Using Face Recognition** automates classroom check-ins by running real-time face detection, 68-point facial landmark extraction, and 128-dimension descriptor matching directly in the browser via **face-api.js** (TensorFlow.js + WebGL).
+
+### Project Directory Layout
+* `config/` — PostgreSQL PDO connection (`database.php`) and session/CSRF/XSS security helpers.
+* `models/` — Data access classes (`Admin`, `Student`, `Department`, `FaceData`, `Attendance`).
+* `api/` — JSON endpoints (`auth.php`, `students.php`, `face-registration.php`, `attendance.php`, `analytics.php`, `departments.php`).
+* `public/` — Styles (`css/style.css`), frontend scripts (`js/main.js`, `js/face-recognition.js`, `js/face-registration.js`, `js/face-api.min.js`), pre-trained weights (`models/`), and uploaded photos (`uploads/`).
+* `views/` — UI templates (`login.php`, `dashboard.php`, `students/`, `attendance/`, `reports/`, `layouts/`).
+* `index.php` — Application router and authenticated layout shell.
+
+---
+
+## 5. System Flowchart
 
 ```mermaid
 graph TD
     A[Start: Visit index.php] --> B{Is Admin Logged In?}
-    B -- No --> C[Display login.php]
+    B -- No --> C[Display views/login.php]
     C --> D[Submit Username & Password]
-    D --> E{Verify Hash in DB?}
+    D --> E{Verify Hash in PostgreSQL?}
     E -- No --> C
     E -- Yes --> F[Initialize Session & Redirect]
     
-    B -- Yes --> G[Display dashboard.php]
+    B -- Yes --> G[Display views/dashboard.php]
     
-    G --> H[Roster Management]
-    H --> H1[Add Student Profile]
-    H1 --> H2[Go to register-face.php]
-    H2 --> H3[Extract Face Landmark Descriptor]
-    H3 --> H4[Save 128-float Array & Photo to DB]
+    G --> H[Student Details]
+    H --> H1[Add Student & Capture/Upload Photo]
+    H1 --> H2[Extract 128-float Face Descriptor]
+    H2 --> H3[Save Descriptor & Photo to DB]
     
-    G --> I[Face Scanner]
-    I --> I1[Load face-api weights & fetch DB descriptors]
-    I1 --> I2[Webcam stream active]
-    I2 --> I3[Continuous face detection loop]
+    G --> I[Real-Time Face Scanner]
+    I --> I1[Load face-api models & DB descriptors]
+    I1 --> I2[Start Webcam Stream]
+    I2 --> I3[Continuous Face Detection Loop]
     I3 --> I4{Face Matches Registered Student?}
     I4 -- Yes --> I5{Check Cooldown & Daily Duplicate?}
     I5 -- No --> I6[POST to api/attendance.php]
-    I6 --> I7[Save record, play beep sound, show HUD details]
+    I6 --> I7[Save Attendance, Play Beep, Update HUD]
     I5 -- Yes --> I2
-    I4 -- No --> I8[Highlight box as 'Unknown' and Buzz]
+    I4 -- No --> I8[Label Box as Unknown]
     I8 --> I2
     
-    G --> J[Reports & Overrides]
-    J --> J1[Filter logs by Date/Dept/Year]
-    J1 --> J2[Perform Manual Correction Adjustments]
+    G --> J[Attendance Logs & Reports]
+    J --> J1[Filter by Date / Dept / Study Year]
+    J1 --> J2[Manual Attendance Adjustments]
     J1 --> J3[Export Report: Print / PDF / Excel]
 ```
 
 ---
 
-## 4. Entity Relationship Diagram (ERD)
-
-The relational database model represents the structure of the system database `smart_attendance`, enforcing strict foreign keys to preserve referential integrity.
+## 6. Entity Relationship Diagram (ERD)
 
 ```mermaid
 erDiagram
@@ -82,14 +210,14 @@ erDiagram
     ADMINS ||--o{ ACTIVITY_LOG : "performs"
 
     DEPARTMENTS {
-        int id PK
+        serial id PK
         varchar name UK
         text description
         timestamp created_at
     }
 
     ADMINS {
-        int id PK
+        serial id PK
         varchar username UK
         varchar password
         varchar email UK
@@ -99,20 +227,21 @@ erDiagram
     }
 
     STUDENTS {
-        int id PK
+        serial id PK
         varchar student_id UK
         varchar name
         int department_id FK
-        enum year
+        student_year year
         varchar photo
-        varchar email UK
+        varchar email
         varchar phone
-        enum status
+        student_status status
         timestamp created_at
+        timestamp updated_at
     }
 
     FACE_DATA {
-        int id PK
+        serial id PK
         int student_id FK
         text descriptor
         varchar image_path
@@ -120,19 +249,19 @@ erDiagram
     }
 
     ATTENDANCE {
-        int id PK
+        serial id PK
         int student_id FK
         date attendance_date
         time attendance_time
         decimal confidence
-        enum status
-        enum marked_by
+        attendance_status status
+        marked_by marked_by
         varchar remarks
         timestamp created_at
     }
 
     ACTIVITY_LOG {
-        int id PK
+        serial id PK
         int admin_id FK
         varchar action
         text description
@@ -141,74 +270,20 @@ erDiagram
     }
 
     EMAIL_NOTIFICATIONS {
-        int id PK
+        serial id PK
         int student_id FK
         varchar subject
         text message
         timestamp sent_at
-        enum status
+        email_status status
     }
 ```
 
 ---
 
-## 5. Installation Guide
+## 7. Security Features
 
-This guide details the step-by-step setup in a local WAMP environment.
-
-### Prerequisites
-1. **WAMP Server** installed (configured with Apache, PHP 8.x, and MySQL 8.x).
-2. The installation folder is located at `E:\Wamp\www\FAT` (accessible via `http://localhost/FAT`).
-
-### Step 1: Initialize Database
-1. Make sure your WAMP MySQL service is active.
-2. Open your database administration tool (such as **phpMyAdmin**) or log into the command prompt:
-   ```bash
-   E:\Wamp\bin\mysql\mysql8.4.7\bin\mysql.exe -u root
-   ```
-3. Import the `database.sql` script to create tables and pre-seed data:
-   ```sql
-   SOURCE E:/Wamp/www/FAT/database.sql;
-   ```
-   *Note: This creates database `smart_attendance`, inserts the default admin account (`admin` / `admin123`), sample students across departments, and initial attendance records.*
-
-### Step 2: Seed Sample / Test Data (Optional)
-To refresh or populate dummy values for **Total Students**, **Present Today**, **Absent Today**, and **Attendance Rate** along with 7-day trend chart analytics:
-* Navigate to `http://localhost/FAT/seed.php` in your browser, or run via PHP CLI:
-  ```bash
-  E:\Wamp\bin\php\php8.2.29\php.exe E:\Wamp\www\FAT\seed.php
-  ```
-
-### Step 3: Download Face Models
-1. Navigate to the project directory: `http://localhost/FAT/downloader.php` in your web browser, or run via PHP CLI:
-   ```bash
-   E:\Wamp\bin\php\php8.3.28\php.exe E:\Wamp\www\FAT\downloader.php
-   ```
-2. The script will automatically connect to GitHub and download the pre-trained weights for face detection, landmark positioning, and recognition into `public/models/`. Once finished, the terminal or screen will display a green `[SUCCESS]` notification.
-
-### Step 4: Run the Application
-1. Navigate to `http://localhost/FAT/index.php`.
-2. Login with:
-   * **Username:** `admin`
-   * **Password:** `admin123`
-3. You will land on the Admin Dashboard displaying populated metrics cards (Total Students, Present Today, Absent Today, Attendance Rate) and Chart.js graphical analytics.
-
----
-
-## 6. Security Protocols
-
-The application is built using secure coding best practices:
-1. **SQL Injection Prevention:** Every database access in models is executed using PHP Data Objects (PDO) with parameterized prepared statements (`$stmt->execute(['param' => $value])`). Raw query concatenation is strictly forbidden.
-2. **XSS Protection:** Outputs printed to HTML views are passed through the helper function `escape()`, which wraps native `htmlspecialchars()` to sanitize inputs.
-3. **Session Management:** Cookies are configured using secure flags (`HttpOnly`, `SameSite=Strict`, and conditionally `Secure`). Active sessions automatically expire after **30 minutes** of admin inactivity.
-4. **CSRF Tokens:** Sensitive POST routes verify a cryptographically secure token (`csrf_token`) injected as a page meta tag, matching it against the admin session.
-
----
-
-## 7. Future Enhancements
-
-The next iterations of this attendance system could feature:
-1. **Liveness Detection (Anti-Spoofing):** Implement eye-blink detection or head-turn requests to prevent students from logging attendance by placing a static photograph of a peer in front of the camera.
-2. **Multi-Camera Edge Integration:** Export the face recognition processing pipeline to local IoT devices (such as Raspberry Pi kiosks) that sync logs back to the central server database.
-3. **Automatic Push Notifications:** Interface SMS Gateways (such as Twilio) to automatically text parents or guardians immediately when a student is flagged absent.
-4. **Schedule & Timetable Integration:** Connect logs to class timetables to automatically cross-reference whether check-ins align with specific lecture slots.
+1. **SQL Injection Prevention:** All queries in `models/` use PDO parameterized prepared statements (`ATTR_EMULATE_PREPARES => false`).
+2. **XSS Protection:** View output is escaped via `escape()` (`htmlspecialchars` with `ENT_QUOTES`, `UTF-8`).
+3. **Session Security:** Cookies enforce `HttpOnly`, `SameSite=Strict`, and automatic timeout after 30 minutes (`SESSION_TIMEOUT = 1800`) of inactivity.
+4. **CSRF Protection:** State-changing requests validate session-bound tokens via `verify_csrf_token()`.
