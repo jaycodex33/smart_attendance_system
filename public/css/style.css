@@ -136,11 +136,33 @@ a:hover {
 }
 
 .sidebar-brand {
-    padding: 30px;
+    padding: 12px 16px 4px;
     display: flex;
     align-items: center;
-    gap: 15px;
-    border-bottom: 1.25px solid rgba(255, 255, 255, 0.05);
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.sidebar-logo-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.sidebar-logo-img {
+    width: 100%;
+    max-width: 290px;
+    max-height: 130px;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 2px 8px rgba(245, 158, 11, 0.22));
+    transition: transform 0.2s ease, max-height 0.2s ease;
+}
+
+.sidebar-logo-link:hover .sidebar-logo-img {
+    transform: scale(1.04);
 }
 
 .sidebar-brand i {
@@ -159,7 +181,7 @@ a:hover {
 
 .sidebar-nav {
     list-style: none;
-    padding: 18.75px 0;
+    padding: 6px 0 18.75px;
     flex-grow: 1;
     overflow-y: auto;
 }
@@ -373,7 +395,16 @@ a:hover {
 
 .sidebar.collapsed .sidebar-brand {
     justify-content: center;
-    padding: 30px 0;
+    padding: 14px 10px 4px;
+}
+
+.sidebar.collapsed .sidebar-logo-link {
+    justify-content: center;
+}
+
+.sidebar.collapsed .sidebar-logo-img {
+    max-width: 68px;
+    max-height: 36px;
 }
 
 .sidebar.collapsed .sidebar-nav-link {
@@ -864,6 +895,9 @@ select.form-control-glass option {
         transform: translateX(-100%) !important;
         width: var(--sidebar-width);
         left: 0;
+        top: 0;
+        height: 100vh;
+        height: 100dvh;
         z-index: 1100;
     }
     
@@ -895,10 +929,11 @@ select.form-control-glass option {
         opacity: 1;
     }
     
-    /* Keep navbar (and hamburger) above the open sidebar on mobile */
+    /* Keep open sidebar drawer and backdrop above the navbar on mobile */
     .top-navbar {
-        z-index: 1200;
+        z-index: 900;
     }
+}
 
 /* ==========================================================================
    Utility Animations & Helpers

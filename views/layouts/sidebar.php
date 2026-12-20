@@ -6,7 +6,12 @@ $currentView = $_GET['view'] ?? 'dashboard';
 $currentAction = $_GET['action'] ?? '';
 ?>
 <aside class="sidebar" id="sidebar">
-    
+    <div class="sidebar-brand">
+        <a href="index.php?view=dashboard" class="sidebar-logo-link" title="<?= escape(SITE_NAME) ?>">
+            <img src="public/uploads/image.png" alt="<?= escape(SITE_NAME) ?> Logo" class="sidebar-logo-img">
+        </a>
+    </div>
+
     <ul class="sidebar-nav">
         <!-- Dashboard Link -->
         <li class="sidebar-nav-item <?= ($currentView === 'dashboard') ? 'active' : '' ?>">

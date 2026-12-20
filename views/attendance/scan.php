@@ -12,7 +12,7 @@ $pageSubtitle = '';
    Face Scanner - Clean Kiosk Layout
    ========================================================================== */
 .content-body {
-    padding: 24px 28px;
+    padding: 20px 24px;
 }
 
 .scanner-page {
@@ -21,13 +21,15 @@ $pageSubtitle = '';
 
 .scanner-body {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 360px;
+    grid-template-columns: minmax(0, 1fr) 380px;
     gap: 24px;
-    align-items: start;
+    align-items: stretch;
 }
 
 .scanner-main {
     min-width: 0;
+    display: flex;
+    flex-direction: column;
 }
 
 .scanner-sidebar {
@@ -40,6 +42,7 @@ $pageSubtitle = '';
     .scanner-body {
         grid-template-columns: 1fr;
         gap: 20px;
+        align-items: start;
     }
 }
 
@@ -64,6 +67,8 @@ $pageSubtitle = '';
     display: flex;
     flex-direction: column;
     gap: 18px;
+    flex: 1;
+    height: 100%;
     overflow: hidden;
 }
 
@@ -71,14 +76,18 @@ $pageSubtitle = '';
 .scanner-viewport-wrapper {
     position: relative;
     width: 100%;
-    max-width: min(740px, calc((100vh - 260px) * 4 / 3));
-    aspect-ratio: 4 / 3;
+    flex: 1;
+    min-height: 460px;
+    height: clamp(460px, calc(100vh - 235px), 680px);
     margin: 0 auto;
 }
 
 @media (max-width: 1199px) {
     .scanner-viewport-wrapper {
-        max-width: 720px;
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 4 / 3;
+        max-width: 100%;
     }
 }
 
@@ -99,6 +108,8 @@ $pageSubtitle = '';
 }
 
 .scanner-video {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -283,6 +294,18 @@ $pageSubtitle = '';
     overflow: hidden;
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    height: 100%;
+}
+
+.verification-profile-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 24px;
+    flex: 1;
 }
 
 .card-header-modern {
@@ -327,13 +350,13 @@ $pageSubtitle = '';
 
 .verification-avatar-modern {
     position: relative;
-    margin: 18px auto 12px;
+    margin: 12px auto 18px;
     display: inline-block;
 }
 
 .verification-avatar-modern img {
-    width: 116px;
-    height: 116px;
+    width: 136px;
+    height: 136px;
     border-radius: 50%;
     object-fit: cover;
     border: 3px solid var(--border-color);
@@ -378,7 +401,7 @@ $pageSubtitle = '';
 
 .hud-details-modern {
     text-align: left;
-    padding: 8px 24px 22px;
+    padding: 8px 24px 26px;
 }
 
 .detail-row-modern {
@@ -457,19 +480,21 @@ $pageSubtitle = '';
                         </div>
                     </div>
 
-                    <div class="verification-avatar-modern">
-                        <img
-                            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='60' fill='%231e293b'/%3E%3Ccircle cx='60' cy='46' r='20' fill='%2364748b'/%3E%3Cpath d='M24 106c6-20 22-30 36-30s30 10 36 30' fill='%2364748b'/%3E%3C/svg%3E"
-                            alt="Scanned Student Profile"
-                            id="hudPhoto"
-                            class="rounded-circle shadow-md"
-                            onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 120 120%27%3E%3Crect width=%27120%27 height=%27120%27 rx=%2760%27 fill=%27%231e293b%27/%3E%3Ccircle cx=%2760%27 cy=%2746%27 r=%2720%27 fill=%27%2364748b%27/%3E%3Cpath d=%27M24 106c6-20 22-30 36-30s30 10 36 30%27 fill=%27%2364748b%27/%3E%3C/svg%3E';"
-                        >
-                        <div class="verification-pulse-modern" id="verificationPulse"></div>
-                    </div>
+                    <div class="verification-profile-center">
+                        <div class="verification-avatar-modern">
+                            <img
+                                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='60' fill='%231e293b'/%3E%3Ccircle cx='60' cy='46' r='20' fill='%2364748b'/%3E%3Cpath d='M24 106c6-20 22-30 36-30s30 10 36 30' fill='%2364748b'/%3E%3C/svg%3E"
+                                alt="Scanned Student Profile"
+                                id="hudPhoto"
+                                class="rounded-circle shadow-md"
+                                onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 120 120%27%3E%3Crect width=%27120%27 height=%27120%27 rx=%2760%27 fill=%27%231e293b%27/%3E%3Ccircle cx=%2760%27 cy=%2746%27 r=%2720%27 fill=%27%2364748b%27/%3E%3Cpath d=%27M24 106c6-20 22-30 36-30s30 10 36 30%27 fill=%27%2364748b%27/%3E%3C/svg%3E';"
+                            >
+                            <div class="verification-pulse-modern" id="verificationPulse"></div>
+                        </div>
 
-                    <h3 class="hud-name-modern" id="hudName">Waiting...</h3>
-                    <p class="hud-roll-modern" id="hudRoll">-</p>
+                        <h3 class="hud-name-modern" id="hudName">Waiting...</h3>
+                        <p class="hud-roll-modern" id="hudRoll">-</p>
+                    </div>
 
                     <div class="hud-details-modern">
                         <div class="detail-row-modern">

@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     
     <!-- Custom Style Sheet -->
-    <link rel="stylesheet" href="public/css/style.css">
+    <link rel="stylesheet" href="public/css/style.css?v=<?= @filemtime(__DIR__ . '/../../public/css/style.css') ?: '1' ?>">
     
     <!-- face-api.js script - Loaded at top so available to downstream view scripts -->
     <script src="public/js/face-api.min.js"></script>

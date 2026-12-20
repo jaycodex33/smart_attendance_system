@@ -77,8 +77,50 @@ document.addEventListener('DOMContentLoaded', async function() {
     // Bind listeners
     if (startBtn) startBtn.addEventListener('click', startScanner);
     if (stopBtn) stopBtn.addEventListener('click', stopScanner);
+    window.addEventListener('resize', syncMediaOverlay);
+    const viewportEl = document.querySelector('.scanner-viewport');
+    if (viewportEl && window.ResizeObserver) {
+        new ResizeObserver(syncMediaOverlay).observe(viewportEl);
+    }
     window.addEventListener('beforeunload', stopWebcam);
 });
+
+/**
+ * Align canvas & video cover framing inside .scanner-viewport
+ */
+function syncMediaOverlay() {
+    const viewport = document.querySelector('.scanner-viewport');
+    if (!viewport || !video || !canvas || !video.videoWidth || !video.videoHeight) return;
+
+    const vw = viewport.clientWidth;
+    const vh = viewport.clientHeight;
+    if (!vw || !vh) return;
+
+    const videoRatio = video.videoWidth / video.videoHeight;
+    const boxRatio = vw / vh;
+
+    let renderW, renderH, offsetLeft, offsetTop;
+    if (boxRatio > videoRatio) {
+        renderW = vw;
+        renderH = vw / videoRatio;
+        offsetLeft = 0;
+        offsetTop = (vh - renderH) / 2;
+    } else {
+        renderH = vh;
+        renderW = vh * videoRatio;
+        offsetTop = 0;
+        offsetLeft = (vw - renderW) / 2;
+    }
+
+    [video, canvas].forEach(el => {
+        el.style.width = `${renderW}px`;
+        el.style.height = `${renderH}px`;
+        el.style.left = `${offsetLeft}px`;
+        el.style.top = `${offsetTop}px`;
+        el.style.right = 'auto';
+        el.style.bottom = 'auto';
+    });
+}
 
 /**
  * Initialize FaceMatcher with database data
@@ -195,6 +237,7 @@ async function startScanner() {
             if (!video.videoWidth || !video.videoHeight) return;
             canvas.width = video.videoWidth;
             canvas.height = video.videoHeight;
+            syncMediaOverlay();
             startLoop();
         };
 
