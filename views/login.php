@@ -129,6 +129,12 @@
             <i class="fas fa-exclamation-circle me-1"></i> <span>Error message placeholder</span>
         </div>
 
+        <div class="text-center mb-3">
+            <small class="text-secondary" style="font-size: 12px;">
+                <i class="fas fa-info-circle me-1"></i> Default: <strong>admin</strong> / <strong>admin123</strong>
+            </small>
+        </div>
+
         <form id="loginForm">
             <!-- Hidden CSRF -->
             <input type="hidden" name="csrf_token" id="csrfToken" value="<?= get_csrf_token() ?>">

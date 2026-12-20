@@ -64,3 +64,6 @@ $currentAction = $_GET['action'] ?? '';
         </a>
     </div>
 </aside>
+
+<!-- Mobile sidebar backdrop -->
+<div class="sidebar-backdrop" id="sidebarBackdrop" onclick="closeMobileSidebar()"></div>

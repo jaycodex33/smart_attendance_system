@@ -19,7 +19,7 @@ $recentActivities = $attendanceModel->getRecentActivities(6);
 $lowAttendanceStudents = $attendanceModel->getLowAttendanceStudents(75);
 
 $pageTitle = 'Dashboard Overview';
-$pageSubtitle = 'Welcome back! Here is today\'s real-time attendance report.';
+$pageSubtitle = '';
 ?>
 
 <!-- Include Chart.js -->

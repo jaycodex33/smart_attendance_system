@@ -28,7 +28,7 @@ $records = $attendanceModel->getDailyAttendance($date, $filters);
 $departments = $deptModel->getAll();
 
 $pageTitle = 'Daily Attendance Logs';
-$pageSubtitle = 'Review logs for ' . date('l, d F Y', strtotime($date)) . '. Perform overrides if necessary.';
+$pageSubtitle = '';
 ?>
 
 <div class="container-fluid p-0 animate-fade-in">

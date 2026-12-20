@@ -27,7 +27,7 @@ $filters = [
 $departments = $deptModel->getAll();
 $reportData = [];
 $pageTitle = 'Reports Panel';
-$pageSubtitle = 'Generate, format, print, and export attendance records.';
+$pageSubtitle = '';
 
 if ($reportType === 'daily') {
     $reportData = $attendanceModel->getDailyAttendance($date, $filters);

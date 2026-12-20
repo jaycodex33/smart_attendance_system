@@ -1,5 +1,5 @@
 <?php
-require_once 'E:/Wamp/www/FAT/config/database.php';
+require_once __DIR__ . '/config/database.php';
 
 try {
     // Check admin password hash
@@ -30,8 +30,12 @@ try {
             echo "Re-verify: " . ($verify ? 'TRUE' : 'FALSE') . "\n";
         }
     } else {
-        echo "Admin user not found!\n";
+        echo "Admin user not found! You need to import database.sql or database_pgsql.sql first.\n";
     }
 } catch (PDOException $e) {
     echo "Error: " . $e->getMessage() . "\n";
+    echo "\nPossible causes:\n";
+    echo "1. Database not created yet\n";
+    echo "2. config/database.php uses PostgreSQL (pgsql) - if you use MySQL, change DSN to mysql\n";
+    echo "3. DB credentials wrong (host, port, user, password)\n";
 }

@@ -176,9 +176,10 @@ async function startScanner() {
     try {
         videoStream = await navigator.mediaDevices.getUserMedia({
             video: {
-                width: 640,
-                height: 480,
-                facingMode: 'user'
+                width: { ideal: 640, max: 1280 },
+                height: { ideal: 480, max: 720 },
+                facingMode: 'user',
+                frameRate: { ideal: 15, max: 30 }
             },
             audio: false
         });
@@ -259,6 +260,8 @@ function startLoop() {
         const detections = await faceapi.detectAllFaces(video)
             .withFaceLandmarks()
             .withFaceDescriptors();
+        
+        console.log('Face scan loop: detections found:', detections.length);
             
         const resizedDetections = faceapi.resizeResults(detections, displaySize);
         
@@ -329,7 +332,7 @@ function startLoop() {
         }
         
         isProcessing = false;
-    }, 200);
+    }, 100);
 }
 
 /**

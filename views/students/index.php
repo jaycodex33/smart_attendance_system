@@ -25,7 +25,7 @@ $students = $studentModel->getAll($filters);
 $departments = $deptModel->getAll();
 
 $pageTitle = 'Student Details';
-$pageSubtitle = 'Manage student accounts and profile photos for face attendance.';
+$pageSubtitle = '';
 ?>
 
 <div class="container-fluid p-0">

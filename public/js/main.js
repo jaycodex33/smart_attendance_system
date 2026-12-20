@@ -54,21 +54,43 @@ document.addEventListener('DOMContentLoaded', function() {
     const sidebar = document.getElementById('sidebar');
     const mainWrapper = document.getElementById('mainWrapper');
     const sidebarToggleBtn = document.getElementById('sidebarToggleBtn');
-    
-    if (sidebarToggleBtn && sidebar && mainWrapper) {
-        sidebarToggleBtn.addEventListener('click', function() {
+    const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+
+    function initSidebar() {
+        if (!sidebar || !mainWrapper || !sidebarToggleBtn) return;
+
+        function openMobileSidebar() {
+            sidebar.classList.add('show');
+            if (sidebarBackdrop) sidebarBackdrop.classList.add('active');
+        }
+
+        function closeMobileSidebar() {
+            sidebar.classList.remove('show');
+            if (sidebarBackdrop) sidebarBackdrop.classList.remove('active');
+        }
+
+        // Expose for HTML onclick attribute (backdrop)
+        window.closeMobileSidebar = closeMobileSidebar;
+
+        // Hamburger toggle
+        sidebarToggleBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            e.preventDefault();
             if (window.innerWidth > 991) {
                 // Desktop toggling
                 sidebar.classList.toggle('collapsed');
                 mainWrapper.classList.toggle('expanded');
-                // Store preference
                 localStorage.setItem('sidebarCollapsed', sidebar.classList.contains('collapsed'));
             } else {
                 // Mobile slide drawer
-                sidebar.classList.toggle('show');
+                if (sidebar.classList.contains('show')) {
+                    closeMobileSidebar();
+                } else {
+                    openMobileSidebar();
+                }
             }
         });
-        
+
         // Restore Desktop sidebar state preference
         if (window.innerWidth > 991) {
             const collapsed = localStorage.getItem('sidebarCollapsed') === 'true';
@@ -77,14 +99,42 @@ document.addEventListener('DOMContentLoaded', function() {
                 mainWrapper.classList.add('expanded');
             }
         }
-        
-        // Close sidebar drawer when clicking main content on mobile
-        mainWrapper.addEventListener('click', function() {
+
+        // Close sidebar when clicking main content (outside sidebar/hamburger) on mobile
+        mainWrapper.addEventListener('click', function(e) {
             if (window.innerWidth <= 991 && sidebar.classList.contains('show')) {
-                sidebar.classList.remove('show');
+                // Do not close if click is on hamburger, sidebar, or backdrop
+                if (sidebarToggleBtn.contains(e.target)) return;
+                if (sidebar.contains(e.target)) return;
+                if (sidebarBackdrop && sidebarBackdrop.contains(e.target)) return;
+                closeMobileSidebar();
             }
         });
+
+        // Close mobile sidebar when a nav link is tapped
+        document.querySelectorAll('.sidebar-nav-link').forEach(function(link) {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 991) {
+                    closeMobileSidebar();
+                }
+            });
+        });
     }
+
+    // Run immediately if DOM is ready, otherwise wait
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initSidebar);
+    } else {
+        initSidebar();
+    }
+
+    // Close mobile sidebar on resize to desktop
+    window.addEventListener('resize', function() {
+        if (window.innerWidth > 991) {
+            if (sidebar) sidebar.classList.remove('show');
+            if (sidebarBackdrop) sidebarBackdrop.classList.remove('active');
+        }
+    });
 });
 
 /**
