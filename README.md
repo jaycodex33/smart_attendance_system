@@ -1,6 +1,6 @@
 # Smart Attendance System Using Face Recognition
 
-A full-stack web application for automated student attendance tracking using browser-based facial recognition (**face-api.js** / TensorFlow.js), **PHP (PDO)**, and **PostgreSQL**.
+
 
 ![login page](public/uploads/loginpage.png)
 
