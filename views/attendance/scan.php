@@ -21,8 +21,8 @@ $pageSubtitle = '';
 
 .scanner-body {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 380px;
-    gap: 24px;
+    grid-template-columns: minmax(0, 1fr) 365px;
+    gap: 22px;
     align-items: stretch;
 }
 
@@ -63,10 +63,10 @@ $pageSubtitle = '';
     border: 1px solid var(--border-color);
     border-radius: 20px;
     box-shadow: var(--shadow-md);
-    padding: 20px;
+    padding: 18px;
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 16px;
     flex: 1;
     height: 100%;
     overflow: hidden;
@@ -76,9 +76,10 @@ $pageSubtitle = '';
 .scanner-viewport-wrapper {
     position: relative;
     width: 100%;
+    max-width: 820px;
     flex: 1;
-    min-height: 460px;
-    height: clamp(460px, calc(100vh - 235px), 680px);
+    min-height: 340px;
+    height: clamp(340px, calc(100vh - 330px), 445px);
     margin: 0 auto;
 }
 
@@ -260,10 +261,10 @@ $pageSubtitle = '';
 }
 
 .scanner-controls .btn {
-    min-width: 170px;
-    padding: 12px 24px;
+    min-width: 160px;
+    padding: 11px 22px;
     font-weight: 600;
-    font-size: 14.5px;
+    font-size: 14px;
     border-radius: 12px;
     transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     display: inline-flex;
@@ -304,12 +305,12 @@ $pageSubtitle = '';
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 16px 24px;
+    padding: 10px 20px;
     flex: 1;
 }
 
 .card-header-modern {
-    padding: 20px 24px 12px;
+    padding: 16px 20px 8px;
     display: flex;
     align-items: center;
     gap: 14px;
@@ -350,13 +351,13 @@ $pageSubtitle = '';
 
 .verification-avatar-modern {
     position: relative;
-    margin: 12px auto 18px;
+    margin: 6px auto 12px;
     display: inline-block;
 }
 
 .verification-avatar-modern img {
-    width: 136px;
-    height: 136px;
+    width: 110px;
+    height: 110px;
     border-radius: 50%;
     object-fit: cover;
     border: 3px solid var(--border-color);
@@ -385,30 +386,30 @@ $pageSubtitle = '';
 }
 
 .hud-name-modern {
-    font-size: 24px;
+    font-size: 22px;
     font-weight: 700;
     color: var(--text-primary);
-    margin: 8px 0 4px;
+    margin: 6px 0 4px;
     letter-spacing: -0.01em;
     font-family: 'Outfit', sans-serif;
 }
 
 .hud-roll-modern {
-    font-size: 14px;
+    font-size: 13.5px;
     color: var(--text-secondary);
-    margin-bottom: 16px;
+    margin-bottom: 12px;
 }
 
 .hud-details-modern {
     text-align: left;
-    padding: 8px 24px 26px;
+    padding: 6px 22px 18px;
 }
 
 .detail-row-modern {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 11px 0;
+    padding: 10px 0;
     font-size: 14px;
 }
 
