@@ -16,6 +16,19 @@
     
     <!-- Custom Style Sheet -->
     <link rel="stylesheet" href="public/css/style.css?v=<?= @filemtime(__DIR__ . '/../../public/css/style.css') ?: '1' ?>">
+    <script>
+        (function() {
+            try {
+                if (sessionStorage.getItem('loginTransition') === '1') {
+                    sessionStorage.removeItem('loginTransition');
+                    document.documentElement.classList.add('is-login-entering');
+                } else if (sessionStorage.getItem('moduleTransition') === '1') {
+                    sessionStorage.removeItem('moduleTransition');
+                    document.documentElement.classList.add('is-module-entering');
+                }
+            } catch (e) {}
+        })();
+    </script>
     
     <!-- face-api.js script - Loaded at top so available to downstream view scripts -->
     <script src="public/js/face-api.min.js"></script>

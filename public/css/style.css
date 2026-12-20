@@ -200,19 +200,32 @@ a:hover {
     font-weight: 500;
     font-size: 17.5px;
     white-space: nowrap;
-    transition: all 0.2s ease;
+    transition: background 0.25s ease, color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .sidebar-nav-link i {
     font-size: 22.5px;
     width: 25px;
     text-align: center;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
 }
 
 .sidebar-nav-link:hover,
 .sidebar-nav-item.active .sidebar-nav-link {
-    background: rgba(99, 102, 241, 0.1);
+    background: rgba(99, 102, 241, 0.12);
     color: #ffffff;
+}
+
+.sidebar-nav-link:hover {
+    transform: translateX(4px);
+}
+
+.sidebar.collapsed .sidebar-nav-link:hover {
+    transform: none;
+}
+
+.sidebar-nav-link:hover i {
+    transform: scale(1.08);
 }
 
 .sidebar-nav-item.active .sidebar-nav-link i {
@@ -1102,9 +1115,93 @@ select.form-control-glass option {
 [data-theme="light"] .text-white { color: #0f172a !important; }
 [data-theme="dark"] .text-white { color: #f8fafc !important; }
 
-/* Smooth transition on page navigation */
+/* Smooth transition on login & module page navigation */
+@keyframes pageFadeEnter {
+    0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.992);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes pageFadeEnterSlow {
+    0% {
+        opacity: 0;
+        transform: translateY(28px) scale(0.985);
+        filter: blur(4px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes shellFadeIn {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes sidebarSlideInSlow {
+    0% {
+        opacity: 0;
+        transform: translateX(-24px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes navbarSlideDownSlow {
+    0% {
+        opacity: 0;
+        transform: translateY(-16px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 .content-body {
-    animation: fadeInUp 0.35s ease-out both;
+    animation: pageFadeEnter 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
+    transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.content-body.is-navigating {
+    opacity: 0 !important;
+    transform: translateY(14px) scale(0.992) !important;
+    pointer-events: none;
+}
+
+html.is-login-entering .app-container {
+    animation: shellFadeIn 0.7s ease-out both;
+}
+
+@media (min-width: 992px) {
+    html.is-login-entering .sidebar {
+        animation: sidebarSlideInSlow 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+}
+
+html.is-login-entering .top-navbar {
+    animation: navbarSlideDownSlow 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+html.is-login-entering .content-body {
+    animation: pageFadeEnterSlow 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+html.is-module-entering .content-body {
+    animation: pageFadeEnter 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Mobile responsive improvements */

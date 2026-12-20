@@ -111,13 +111,59 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
 
-        // Close mobile sidebar when a nav link is tapped
+        // Smooth animated module transitions on sidebar navigation
+        const contentBody = document.querySelector('.content-body');
         document.querySelectorAll('.sidebar-nav-link').forEach(function(link) {
-            link.addEventListener('click', function() {
+            link.addEventListener('click', function(e) {
                 if (window.innerWidth <= 991) {
                     closeMobileSidebar();
                 }
+
+                const href = link.getAttribute('href');
+                if (!href || href.startsWith('#') || href.includes('action=logout')) {
+                    return;
+                }
+                if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) {
+                    return;
+                }
+
+                const targetUrl = new URL(link.href, window.location.href);
+                if (targetUrl.href === window.location.href) {
+                    return;
+                }
+
+                e.preventDefault();
+
+                document.querySelectorAll('.sidebar-nav-item.active').forEach(function(item) {
+                    item.classList.remove('active');
+                });
+                const parentItem = link.closest('.sidebar-nav-item');
+                if (parentItem) parentItem.classList.add('active');
+
+                try {
+                    sessionStorage.setItem('moduleTransition', '1');
+                } catch (err) {}
+
+                if (contentBody) {
+                    contentBody.classList.add('is-navigating');
+                    setTimeout(function() {
+                        window.location.href = link.href;
+                    }, 260);
+                } else {
+                    window.location.href = link.href;
+                }
             });
+        });
+
+        // Clean up entrance & bfcache transition classes
+        setTimeout(function() {
+            htmlElement.classList.remove('is-login-entering', 'is-module-entering');
+        }, 1400);
+
+        window.addEventListener('pageshow', function() {
+            if (contentBody) {
+                contentBody.classList.remove('is-navigating');
+            }
         });
     }
 

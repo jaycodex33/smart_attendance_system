@@ -162,26 +162,31 @@ $pageSubtitle = '';
 
         <!-- Column 2: Low Attendance Warn & Alerts -->
         <div class="col-xl-5">
-            <div class="glass-card h-100">
-                <h5 class="mb-3 text-white">Attendance Alerts (Under 75%)</h5>
+            <div class="glass-card h-100 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="m-0 text-white">Attendance Alerts (Under 75%)</h5>
+                    <?php if (!empty($lowAttendanceStudents)): ?>
+                        <span class="badge bg-danger rounded-pill" style="font-size: 11px;"><?= count($lowAttendanceStudents) ?></span>
+                    <?php endif; ?>
+                </div>
                 
-                <div style="max-height: 340px; overflow-y: auto; padding-right: 4px;">
+                <div class="d-flex flex-column gap-3 flex-grow-1">
                     <?php if (empty($lowAttendanceStudents)): ?>
-                        <div class="text-center text-secondary py-5">
+                        <div class="text-center text-secondary py-5 my-auto">
                             <i class="fas fa-check-circle text-success mb-2" style="font-size: 28px;"></i>
                             <p class="m-0">All students satisfy minimum attendance requirements!</p>
                         </div>
                     <?php else: ?>
                         <?php foreach ($lowAttendanceStudents as $student): ?>
-                            <div class="p-3 mb-3 rounded border" style="background: rgba(0,0,0,0.1); border-color: var(--border-color) !important;">
-                                <div class="d-flex justify-content-between align-items-center mb-2">
+                            <div class="p-3 rounded border" style="background: rgba(0,0,0,0.1); border-color: var(--border-color) !important;">
+                                <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
                                     <div class="font-weight-bold text-white" style="font-size:14px;"><?= escape($student['student_name']) ?></div>
-                                    <span class="badge bg-danger rounded-pill" style="font-size: 11px;"><?= $student['attendance_rate'] ?>%</span>
+                                    <span class="badge bg-danger rounded-pill flex-shrink-0" style="font-size: 11px;"><?= $student['attendance_rate'] ?>%</span>
                                 </div>
                                 <div class="text-muted mb-2" style="font-size:12px;">
                                     ID: <?= escape($student['roll_number']) ?> | <?= escape($student['department_name']) ?>
                                 </div>
-                                <div class="d-flex justify-content-between align-items-center">
+                                <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap">
                                     <span style="font-size: 11px; color: var(--text-secondary);">Attended: <?= $student['attended_days'] ?> Sessions</span>
                                     
                                     <button class="btn btn-sm btn-glass btn-glass-danger py-1 px-2 border-0" style="font-size:11px;" onclick="sendLowAttendanceEmail(this, <?= $student['student_db_id'] ?>, '<?= escape($student['student_name']) ?>', '<?= escape($student['email']) ?>', <?= $student['attendance_rate'] ?>)">
