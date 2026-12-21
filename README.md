@@ -1,7 +1,5 @@
 # Smart Attendance System Using Face Recognition
 
-
-
 ![login page](public/uploads/loginpage.png)
 
 ![dashboard](public/uploads/dashboard.png)
